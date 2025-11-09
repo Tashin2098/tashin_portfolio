@@ -1,0 +1,590 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Calendar, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Moon, Sun } from "lucide-react";
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+
+// === Helpers
+const cx = (...a) => a.filter(Boolean).join(" ");
+const fadeUp = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .6 } } };
+
+// === Typewriter (smooth + deterministic)
+function Typewriter({ text, className, speed = 60 }) {
+  const [index, setIndex] = React.useState(0);
+  const timerRef = React.useRef(null);
+  React.useEffect(() => {
+    setIndex(0);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    let cancelled = false;
+    const tick = () => {
+      setIndex((prev) => {
+        const next = prev + 1;
+        if (next <= text.length && !cancelled) {
+          timerRef.current = setTimeout(tick, speed);
+        }
+        return next;
+      });
+    };
+    timerRef.current = setTimeout(tick, speed);
+    return () => {
+      cancelled = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [text, speed]);
+  const out = text.slice(0, index);
+  const done = index >= text.length;
+  return (
+    <h1 className={className} aria-label={text} style={{ whiteSpace: "pre-wrap" }}>
+      {out}
+      {!done && (
+        <>
+          <span
+            aria-hidden="true"
+            style={{
+              display: "inline-block",
+              width: "0.5ch",
+              marginLeft: 2,
+              background: "currentColor",
+              height: "1em",
+              transform: "translateY(0.2em)",
+              opacity: 0.7,
+              animation: "blink 1s steps(1,end) infinite",
+            }}
+          />
+          <style>{`@keyframes blink { 50% { opacity: 0; } }`}</style>
+        </>
+      )}
+    </h1>
+  );
+}
+
+// === Projects (with your new VQA project)
+const projects = [
+  {
+    title: "VQA for CCTV Footage Analysis",
+    description:
+      "Built a query-based CCTV analysis pipeline that answers natural-language questions over surveillance video using multimodal retrieval and spatio-temporal modeling. Integrated TimeSformer, OpenCLIP, FAISS, BLIP-2, and BART for question answering and evidence-linked summaries.",
+    tags: ["VQA", "TimeSformer", "OpenCLIP", "FAISS", "BLIP-2", "BART"],
+    repo: "https://github.com/Tashin2098/VQA-CCTV",
+    image: "/VQAjpg.jpg",
+  },
+  {
+    title: "Bilingual Healthcare RAG Backend",
+    description:
+      "Multilingual Retrieval-Augmented Generation backend enabling ingestion, chunking, embedding, and semantic vector search for English/Japanese clinical guidelines with bilingual query handling and translation.",
+    tags: ["Python", "FastAPI", "FAISS", "Sentence-Transformers"],
+    repo: "https://github.com/Tashin2098/bilingual-rag-fastapi",
+    image: "/bilingual.png",
+  },
+  {
+    title: "Bangla RAG QA System",
+    description:
+      "End-to-end Bangla question-answering with chunking, embeddings, FAISS retrieval, and grounded generation; 85% answer accuracy on held-out queries.",
+    tags: ["Python", "FastAPI", "HuggingFace", "FAISS"],
+    repo: "https://github.com/Tashin2098/Bangla-rag-QA",
+    image: "/rag-qa.jpeg",
+  },
+  {
+    title: "DealBook Platform",
+    description:
+      "Secure role-based platform connecting startups and investors: intake workflows, due-diligence notes, analytics dashboards, and notifications.",
+    tags: ["Next.js", "Node.js", "TypeScript", "MongoDB"],
+    repo: "https://github.com/DiamondAI-tech/diamondai-tech-hive",
+    image: "/dealbook.png",
+  },
+  {
+    title: "Easy Edu Educational Platform",
+    description:
+      "Django + MySQL LMS with role-based access (instructor/student), admin CMS, and indexed data models for faster lookups.",
+    tags: ["Django", "Python", "MySQL"],
+    repo: "https://github.com/Tashin2098/Easy-Edu-Platform",
+    image: "/easy-edu.webp",
+  },
+  {
+    title: "Named-Entity Recognition",
+    description:
+      "Compared LSTM/GRU/BiLSTM for NER with weighted loss and early stopping; best 88.4% accuracy with ablation logs.",
+    tags: ["Python", "NLP", "PyTorch"],
+    repo: "https://github.com/Tashin2098/Named-Entity-Recognition",
+    image: "/NER.jpeg",
+  },
+  {
+    title: "Plant Disease Segmentation",
+    description:
+      "U-Net segmentation on 3k+ images with color jitter and mixup; achieved 85%+ IoU.",
+    tags: ["Image Processing", "U-Net", "PyTorch"],
+    repo: "https://github.com/Tashin2098/Plant-Disease-Segmentation-Image-Processing",
+    image: "/plant.jpeg",
+  },
+  {
+    title: "Healthcare System",
+    description:
+      "Laravel + MySQL app with encrypted auth, billing, and audit logs; supports 100+ patient records.",
+    tags: ["Laravel", "PHP", "MySQL"],
+    repo: "https://github.com/Yasir2521/Healthcare-Management-System",
+    image: "/healthcare.jpg",
+  },
+  {
+    title: "OpenGL 3D Renderer",
+    description:
+      "Real-time renderer with camera, lighting, and shader pipeline for visualization demos.",
+    tags: ["C++", "OpenGL"],
+    repo: "https://github.com/Tashin2098/Computer-Graphics",
+    image: "/opengl.jpg",
+  },
+];
+
+// === Experience
+const experience = [
+  {
+    role: "Teaching Assistant —",
+    org: "BRAC University",
+    period: "Jun 2024 – Oct 2025",
+    location: "Dhaka, Bangladesh",
+    logo: "/brac.png",
+    bullets: [
+      "Mentored 100+ students across 4 semesters with weekly clinics and problem sets.",
+      "Helped drive ~18% average grade improvement.",
+    ],
+  },
+  {
+    role: "Research Intern —",
+    org: "Bangladesh Council of Scientific and Industrial Research (BCSIR)",
+    period: "Feb 2025 – Jun 2025",
+    location: "Dhaka, Bangladesh",
+    logo: "/BCSIR.png",
+    bullets: [
+      "Developed PyTorch image-classification pipelines with augmentation and early stopping; 92% test accuracy.",
+      "Wrote briefs and reviewed CV/ML papers for baseline selection and reporting standards.",
+    ],
+  },
+];
+
+// === Skills (Refined)
+const skills = [
+  {
+    group: "Frontend",
+    items: [
+      { name: "React / Next.js", level: 80 },
+      { name: "Redux / Zustand", level: 75 },
+      { name: "CSS / Tailwind", level: 85 },
+      { name: "Framer Motion", level: 75 },
+      { name: "Three.js / GSAP", level: 65 },
+    ],
+  },
+  {
+    group: "Backend & APIs",
+    items: [
+      { name: "Node.js / Express", level: 75 },
+      { name: "FastAPI / Django", level: 75 },
+      { name: "Auth (JWT / OAuth2)", level: 70 },
+      { name: "REST / GraphQL Design", level: 80 },
+    ],
+  },
+  {
+    group: "Databases",
+    items: [
+      { name: "PostgreSQL / MySQL", level: 75 },
+      { name: "MongoDB", level: 70 },
+      { name: "Redis / Caching", level: 65 },
+    ],
+  },
+  {
+    group: "AI / ML",
+    items: [
+      { name: "PyTorch / Transformers", level: 80 },
+      { name: "TimeSformer / MotionFormer", level: 75 },
+      { name: "FAISS / Vector Databases", level: 80 },
+      { name: "BLIP-2 / OpenCLIP / BART", level: 75 },
+      { name: "RAG / Multimodal AI Systems", level: 85 },
+    ],
+  },
+  {
+    group: "Tooling & DevOps",
+    items: [
+      { name: "Git / GitHub / CI-CD", level: 85 },
+      { name: "Docker / Linux", level: 70 },
+      { name: "Pandas / NumPy", level: 75 },
+    ],
+  },
+];
+
+const skillData = [
+  { month: "Jan", score: 45 },
+  { month: "Mar", score: 55 },
+  { month: "May", score: 62 },
+  { month: "Jul", score: 70 },
+  { month: "Sep", score: 78 },
+  { month: "Nov", score: 85 },
+];
+
+// === (Keep rest of your Hero, About, Skills, Projects, Experience, Contact, Footer components same as before)
+
+
+function useActiveSection(ids) {
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    const observers = [];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(id); });
+      }, { threshold: .35 });
+      obs.observe(el); observers.push(obs);
+    });
+    return () => observers.forEach(o => o.disconnect());
+  }, [ids]);
+  return active;
+}
+
+function ThemeToggle({ theme, setTheme }) {
+  const Icon = theme === "dark" ? Sun : Moon;
+  const next = theme === "dark" ? "light" : "dark";
+  return (
+    <button className="btn" onClick={() => setTheme(next)} aria-label="Toggle theme">
+      <Icon size={18} /> {theme === "dark" ? "Light" : "Dark"}
+    </button>
+  );
+}
+
+function Nav({ sections, active }) {
+  return (
+    <nav className="nav">
+      <div className="nav-inner container">
+        <a href="#home" className="brand">TashinRahman.dev</a>
+        <div className="links">
+          {sections.map(s => (
+            <a key={s.id} href={`#${s.id}`} className={cx(active === s.id && "active")}>{s.label}</a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function Hero({ theme, setTheme }) {
+  return (
+    <header id="home" className="hero">
+      <div className="blob" />
+      <div className="container grid-2">
+        <motion.div variants={fadeUp} initial="hidden" animate="show">
+          {/* Whole phrase types letter-by-letter */}
+          <Typewriter text={"Hi, I’m Md. Tashin Rahman"} className="title" speed={60} />
+          <p className="mb-6 text-muted" style={{ maxWidth: 560 }}>
+            Software Engineer and AI Developer focused on delightful, performant web apps and AI-powered systems.
+            I build clean interfaces, automate workflows, and ship reliable features.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+            <a href="#projects" className="btn btn-primary">View Projects <ArrowRight size={18} /></a>
+            <a href="/MD Tashin Rahman_Resume.pdf" className="btn btn-ghost"><Download size={18} /> Resume</a>
+            <a className="icon-btn" href="https://github.com/Tashin2098" aria-label="GitHub"><Github size={18} /></a>
+            <a className="icon-btn" href="https://www.linkedin.com/in/tashinrahman2000/" aria-label="LinkedIn"><Linkedin size={18} /></a>
+            <a className="icon-btn" href="mailto:tashinrahman86@gmail.com" aria-label="Email"><Mail size={18} /></a>
+            <ThemeToggle theme={theme} setTheme={setTheme} />
+          </div>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .6 }}>
+          <div className="card" style={{ maxWidth: 420, margin: '0 auto' }}>
+            {/* Use a file in /public for Vercel */}
+            <img alt="Portrait" src="/portrait.jpeg" />
+          </div>
+        </motion.div>
+      </div>
+    </header>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="section">
+      <div className="container">
+        <motion.h2
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="mb-6"
+          style={{ fontSize: 28, fontWeight: 700 }}
+        >
+          About
+        </motion.h2>
+        <div className="grid-2">
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="text-muted"
+          >
+            I’m <b>Md. Tashin Rahman</b> — a passionate <b>Full-Stack Developer</b> and
+            <b> AI Engineer</b> driven by the goal of building intelligent, scalable, and
+            user-focused systems. I specialize in crafting solutions that merge modern web
+            technologies with applied machine learning to solve meaningful real-world problems.
+            <br /><br />
+            My technical stack spans <b>React, Next.js, Node.js, FastAPI, and Django</b> on the
+            software side, and <b>PyTorch, TensorFlow, Transformers, and FAISS</b> for deep learning
+            and retrieval systems. From multilingual RAG backends to end-to-end analytics platforms,
+            I design with clarity, performance, and purpose in mind.
+            <br /><br />
+            As an engineer, I believe in clean architecture, thoughtful problem-solving, and a
+            growth mindset — bridging creativity and precision. I bring value through innovation,
+            collaboration, and a balance between AI research and production-ready development,
+            making me an ideal candidate for teams that value both <b>technical depth</b> and
+            <b> product vision</b>.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+          >
+            <div className="card">
+              <div className="card-inner">
+                <h3 style={{ margin: '0 0 12px', fontWeight: 600 }}>
+                  Skill Progress (Sample)
+                </h3>
+                <div style={{ height: 200 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart
+                      data={skillData}
+                      margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
+                    >
+                      <CartesianGrid strokeOpacity={0.15} />
+                      <XAxis dataKey="month" tickMargin={6} fontSize={12} />
+                      <YAxis domain={[0, 100]} tickMargin={6} fontSize={12} />
+                      <Tooltip />
+                      <Line type="monotone" dataKey="score" strokeWidth={3} dot={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// === Small progress bar component (inline styles to match theme vars)
+function SkillBar({ name, level }) {
+  const trackStyle = {
+    height: 10,
+    width: "100%",
+    borderRadius: 999,
+    background: "color-mix(in oklab, var(--bg) 70%, var(--card) 30%)",
+    border: "1px solid var(--card-border)",
+    overflow: "hidden",
+  };
+  const fillStyle = {
+    height: "100%",
+    width: `${level}%`,
+    background: "linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent) 60%, white 40%))",
+  };
+  return (
+    <div style={{ marginTop: 10 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--muted)" }}>
+        <span>{name}</span><span>{level}%</span>
+      </div>
+      <div style={trackStyle} aria-label={`${name} proficiency`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}>
+        <motion.div initial={{ width: 0 }} whileInView={{ width: `${level}%` }} viewport={{ once: true }} transition={{ duration: .7, ease: "easeOut" }} style={fillStyle} />
+      </div>
+    </div>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="section">
+      <div className="container">
+        <motion.h2 variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="mb-6" style={{ fontSize: 28, fontWeight: 700 }}>
+          Skills
+        </motion.h2>
+        <div className="grid-3">
+          {skills.map((g) => (
+            <motion.div key={g.group} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="card">
+              <div className="card-inner">
+                <h3 style={{ margin: 0, fontWeight: 700 }}>{g.group}</h3>
+                <div style={{ marginTop: 12 }}>
+                  {g.items.map((it) => <SkillBar key={it.name} name={it.name} level={it.level} />)}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({ p }) {
+  return (
+    <motion.article variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="card">
+      <div className="project-thumb"><img src={p.image} alt={p.title} /></div>
+      <div className="card-inner">
+        <h3 style={{ margin: "4px 0 6px", fontWeight: 700 }}>{p.title}</h3>
+        <p className="text-muted" style={{ fontSize: 14 }}>{p.description}</p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+          {p.tags && p.tags.map(t => <span key={t} className="pill">{t}</span>)}
+        </div>
+        <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
+          {p.link ? <a className="btn btn-ghost" href={p.link} target="_blank" rel="noreferrer">Live <ExternalLink size={16} /></a> : null}
+          {p.repo ? <a className="btn btn-ghost" href={p.repo} target="_blank" rel="noreferrer">Repo <Github size={16} /></a> : null}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+// Helper for logo fallback initials
+function initialsOf(name = "") {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="section">
+      <div className="container">
+        <motion.h2 variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="mb-6" style={{ fontSize: 28, fontWeight: 700 }}>Experience</motion.h2>
+        <div style={{ display: 'grid', gap: 16 }}>
+          {experience.map(e => (
+            <motion.div key={e.role + e.org} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="card">
+              <div className="card-inner">
+                {/* Header with logo on the left */}
+                <div style={{ display: 'flex', alignItems: "center", gap: 14, marginBottom: 6, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                    {/* Logo avatar with fallback to initials */}
+                    <div
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: 12,
+                        overflow: "hidden",
+                        border: "1px solid var(--card-border)",
+                        background: "color-mix(in oklab, var(--bg) 85%, white 15%)",
+                        display: "grid",
+                        placeItems: "center",
+                        flex: "0 0 auto",
+                      }}
+                    >
+                      {e.logo ? (
+                        <img
+                          src={e.logo}
+                          alt={`${e.org} logo`}
+                          onError={(ev) => {
+                            ev.currentTarget.style.display = "none";
+                            ev.currentTarget.nextSibling.style.display = "grid";
+                          }}
+                          style={{ width: "100%", height: "100%", objectFit: "contain", padding: 6 }}
+                        />
+                      ) : null}
+                      <span
+                        style={{
+                          display: e.logo ? "none" : "grid",
+                          placeItems: "center",
+                          width: "100%",
+                          height: "100%",
+                          fontWeight: 700,
+                          color: "var(--text)",
+                          opacity: 0.8,
+                          fontSize: 14,
+                        }}
+                      >
+                        {initialsOf(e.org)}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 style={{ margin: 0, fontWeight: 700 }}>{e.role} · {e.org}</h3>
+                      <div className="text-muted" style={{ display: 'flex', gap: 16, fontSize: 14, marginTop: 6, flexWrap: 'wrap' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Calendar size={16} /> {e.period}</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><MapPin size={16} /> {e.location}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul style={{ marginTop: 10, paddingLeft: 18, color: 'var(--muted)', fontSize: 14 }}>
+                  {e.bullets.map(b => <li key={b}>{b}</li>)}
+                </ul>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="section">
+      <div className="container">
+        <motion.h2 variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="mb-6" style={{ fontSize: 28, fontWeight: 700 }}>Projects</motion.h2>
+        <div className="grid-3">
+          {projects.map(p => <ProjectCard key={p.title} p={p} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="section">
+      <div className="container">
+        <motion.h2 variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="mb-6" style={{ fontSize: 28, fontWeight: 700 }}>Contact</motion.h2>
+        <motion.p variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-muted" style={{ maxWidth: 720 }}>
+          I’m open to full-time roles, consulting, and collaborations. The fastest way to reach me is by email. I reply within a day.
+        </motion.p>
+        <div className="mt-8" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <a href="mailto:tashinrahman86@gmail.com" className="btn btn-primary"><Mail size={18} /> tashinrahman86@gmail.com</a>
+          <a href="https://www.linkedin.com/in/tashinrahman2000/" className="btn btn-ghost"><Linkedin size={18} /> Connect</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  const year = new Date().getFullYear();
+  return <footer className="footer">© {year} Md. Tashin Rahman. Built with React, Framer Motion & Recharts.</footer>;
+}
+
+export default function App() {
+  const sections = useMemo(() => [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "experience", label: "Experience" },
+    { id: "contact", label: "Contact" },
+  ], []);
+  const active = useActiveSection(sections.map(s => s.id));
+  const [theme, setTheme] = useState("dark");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") root.classList.add("dark"); else root.classList.remove("dark");
+  }, [theme]);
+
+  return (
+    <div>
+      <Nav sections={sections} active={active} />
+      <Hero theme={theme} setTheme={setTheme} />
+      <About />
+      <Skills />
+      <Projects />
+      <Experience />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
