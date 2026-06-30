@@ -60,11 +60,11 @@ function Typewriter({ text, className, speed = 60 }) {
 // === Projects (with your new VQA project)
 const projects = [
   {
-    title: "VQA for CCTV Footage Analysis",
+    title: "Transformer-Based CCTV Anomaly Understanding",
     description:
-      "Built a query-based CCTV analysis pipeline that answers natural-language questions over surveillance video using multimodal retrieval and spatio-temporal modeling. Integrated TimeSformer, OpenCLIP, FAISS, BLIP-2, and BART for question answering and evidence-linked summaries.",
-    tags: ["VQA", "TimeSformer", "OpenCLIP", "FAISS", "BLIP-2", "BART"],
-    repo: "https://github.com/Tashin2098/VQA-CCTV",
+      "Built a query-based CCTV analysis pipeline that answers natural-language questions over surveillance video using multimodal retrieval and spatio-temporal modeling. Integrated TimeSformer, OpenCLIP, FAISS, Qwen2.5-VL, and BART for question answering and evidence-linked summaries.",
+    tags: ["VQA", "TimeSformer", "OpenCLIP", "FAISS", "Qwen2.5-VL", "BART"],
+    repo: "https://github.com/Tashin2098/Hierarchical-Transformer-CCTV-Anomaly-Understanding.git",
     image: "/VQAjpg.jpg",
   },
   {
@@ -82,6 +82,36 @@ const projects = [
     tags: ["Python", "FastAPI", "HuggingFace", "FAISS"],
     repo: "https://github.com/Tashin2098/Bangla-rag-QA",
     image: "/rag-qa.jpeg",
+  },
+  {
+    title: "Company Policy RAG Chatbot",
+    description:
+      "Built an internal AI assistant that enables employees to retrieve answers from lengthy HR policy documents through natural-language queries. Designed an end-to-end RAG pipeline involving document chunking, embeddings, FAISS indexing, and grounded response generation with reusable FastAPI services.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "FAISS",
+      "SentenceTransformers",
+      "Groq LLM",
+      "RAG",
+    ],
+    repo: "https://github.com/Tashin2098/rag-chatbot-policy.git",
+    image: "/policy-chatbot.jpg",
+  },
+  {
+    title: "Customer Segmentation and Retention Analysis",
+    description:
+      "Developed a customer analytics platform to identify churn risks and segment customer behavior using machine learning. Built data processing and feature engineering pipelines, applied XGBoost classification and K-Means clustering, and exposed insights through containerized APIs for business decision-making.",
+    tags: [
+      "Python",
+      "XGBoost",
+      "K-Means",
+      "FastAPI",
+      "Docker",
+      "Machine Learning",
+    ],
+    repo: "https://github.com/Tashin2098/customer-segmentation-and-retention-analysis.git",
+    image: "/customer-segmentation.png",
   },
   {
     title: "DealBook Platform",
@@ -136,25 +166,39 @@ const projects = [
 // === Experience
 const experience = [
   {
-    role: "Teaching Assistant —",
-    org: "BRAC University",
-    period: "Jun 2024 – Oct 2025",
+    role: "Junior AI Developer",
+    org: "SparkTech IT Limited",
+    period: "Nov 2025 – May 2026",
     location: "Dhaka, Bangladesh",
-    logo: "/brac.png",
+    logo: "/sparktech.jpg",
     bullets: [
-      "Mentored 100+ students across 4 semesters with weekly clinics and problem sets.",
-      "Helped drive ~18% average grade improvement.",
+      "Developed AI-powered applications and backend services using Python and FastAPI, integrating LLM APIs, NLP pipelines, and intelligent automation workflows.",
+      "Designed reusable APIs and automation pipelines that streamlined information retrieval and improved operational efficiency for end users.",
+      "Collaborated with cross-functional teams to deliver scalable AI solutions while strengthening expertise in software architecture, deployment, and Agile development.",
     ],
   },
   {
-    role: "Research Intern —",
+    role: "Student Tutor / Teaching Assistant",
+    org: "BRAC University",
+    period: "Jun 2024 – Jun 2025",
+    location: "Dhaka, Bangladesh",
+    logo: "/brac.png",
+    bullets: [
+      "Mentored 80+ undergraduate students in Data Structures, Object-Oriented Programming, and Algorithms through structured problem-solving sessions and coding guidance.",
+      "Designed learning materials and programming exercises that contributed to reducing course failure rates by 22%.",
+      "Strengthened technical communication and software engineering fundamentals by reviewing code implementations and evaluating 300+ assignments with accuracy and consistency.",
+    ],
+  },
+  {
+    role: "Research Intern",
     org: "Bangladesh Council of Scientific and Industrial Research (BCSIR)",
-    period: "Feb 2025 – Jun 2025",
+    period: "Feb 2025 – Apr 2025",
     location: "Dhaka, Bangladesh",
     logo: "/BCSIR.png",
     bullets: [
-      "Developed PyTorch image-classification pipelines with augmentation and early stopping; 92% test accuracy.",
-      "Wrote briefs and reviewed CV/ML papers for baseline selection and reporting standards.",
+      "Designed end-to-end data pipelines for Air Quality Index forecasting by collecting, cleaning, validating, and transforming 50,000+ environmental records into analysis-ready datasets.",
+      "Built and evaluated ARIMA, SARIMA, LSTM, and BiLSTM models to identify the most effective approach for environmental time-series prediction.",
+      "Developed reproducible experimentation workflows involving feature engineering, model evaluation, and technical reporting, strengthening expertise in ETL processes and machine learning research.",
     ],
   },
 ];
@@ -162,59 +206,79 @@ const experience = [
 // === Skills (Refined)
 const skills = [
   {
-    group: "Frontend",
+    group: "Programming",
     items: [
-      { name: "React / Next.js", level: 80 },
-      { name: "Redux / Zustand", level: 75 },
-      { name: "CSS / Tailwind", level: 85 },
-      { name: "Framer Motion", level: 75 },
-      { name: "Three.js / GSAP", level: 65 },
+      { name: "Python", level: 90 },
+      { name: "SQL", level: 80 },
+      { name: "Java", level: 75 },
+      { name: "JavaScript", level: 70 },
+    ],
+  },
+  {
+    group: "AI & Machine Learning",
+    items: [
+      { name: "PyTorch / Transformers", level: 85 },
+      { name: "TensorFlow / Scikit-Learn", level: 80 },
+      { name: "Computer Vision", level: 80 },
+      { name: "Time-Series Forecasting", level: 75 },
+      { name: "Statistical Modeling", level: 75 },
+    ],
+  },
+  {
+    group: "Generative AI & NLP",
+    items: [
+      { name: "LLM APIs", level: 85 },
+      { name: "RAG Systems", level: 90 },
+      { name: "Semantic Search", level: 85 },
+      { name: "AI Agents & Automation", level: 80 },
+      { name: "FAISS & Vector Search", level: 85 },
     ],
   },
   {
     group: "Backend & APIs",
     items: [
-      { name: "Node.js / Express", level: 75 },
-      { name: "FastAPI / Django", level: 75 },
-      { name: "Auth (JWT / OAuth2)", level: 70 },
-      { name: "REST / GraphQL Design", level: 80 },
+      { name: "FastAPI", level: 85 },
+      { name: "Django", level: 75 },
+      { name: "REST API Design", level: 80 },
+      { name: "Microservices", level: 70 },
     ],
   },
   {
-    group: "Databases",
+    group: "Data Engineering",
+    items: [
+      { name: "ETL Pipelines", level: 80 },
+      { name: "Data Preprocessing", level: 85 },
+      { name: "Feature Engineering", level: 80 },
+      { name: "Document Processing Pipelines", level: 80 },
+    ],
+  },
+  {
+    group: "Databases & DevOps",
     items: [
       { name: "PostgreSQL / MySQL", level: 75 },
       { name: "MongoDB", level: 70 },
-      { name: "Redis / Caching", level: 65 },
+      { name: "Docker / Linux", level: 75 },
+      { name: "Git / GitHub", level: 85 },
     ],
   },
   {
-    group: "AI / ML",
+    group: "Cloud & Tooling",
     items: [
-      { name: "PyTorch / Transformers", level: 80 },
-      { name: "TimeSformer / MotionFormer", level: 75 },
-      { name: "FAISS / Vector Databases", level: 80 },
-      { name: "BLIP-2 / OpenCLIP / BART", level: 75 },
-      { name: "RAG / Multimodal AI Systems", level: 85 },
-    ],
-  },
-  {
-    group: "Tooling & DevOps",
-    items: [
-      { name: "Git / GitHub / CI-CD", level: 85 },
-      { name: "Docker / Linux", level: 70 },
-      { name: "Pandas / NumPy", level: 75 },
+      { name: "AWS (Learning)", level: 60 },
+      { name: "Kubernetes (Learning)", level: 50 },
+      { name: "n8n Workflow Automation", level: 80 },
+      { name: "Streamlit", level: 75 },
     ],
   },
 ];
 
 const skillData = [
-  { month: "Jan", score: 45 },
-  { month: "Mar", score: 55 },
-  { month: "May", score: 62 },
-  { month: "Jul", score: 70 },
-  { month: "Sep", score: 78 },
-  { month: "Nov", score: 85 },
+  { skill: "Python", score: 90 },
+  { skill: "RAG", score: 90 },
+  { skill: "LLM APIs", score: 85 },
+  { skill: "FastAPI", score: 85 },
+  { skill: "PyTorch", score: 85 },
+  { skill: "Data Engineering", score: 80 },
 ];
 
 // === (Keep rest of your Hero, About, Skills, Projects, Experience, Contact, Footer components same as before)
@@ -271,12 +335,11 @@ function Hero({ theme, setTheme }) {
           {/* Whole phrase types letter-by-letter */}
           <Typewriter text={"Hi, I’m Md. Tashin Rahman"} className="title" speed={60} />
           <p className="mb-6 text-muted" style={{ maxWidth: 560 }}>
-            Software Engineer and AI Developer focused on delightful, performant web apps and AI-powered systems.
-            I build clean interfaces, automate workflows, and ship reliable features.
+            AI Engineer and Software Developer passionate about turning data and AI capabilities into practical products. I build LLM-powered applications, AI agents, and automation systems that enable users to interact with information naturally and solve real-world problems efficiently.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
             <a href="#projects" className="btn btn-primary">View Projects <ArrowRight size={18} /></a>
-            <a href="/MD Tashin Rahman_Resume.pdf" className="btn btn-ghost"><Download size={18} /> Resume</a>
+            <a href="/MD. Tashin Rahman_Resume.pdf" className="btn btn-ghost"><Download size={18} /> Resume</a>
             <a className="icon-btn" href="https://github.com/Tashin2098" aria-label="GitHub"><Github size={18} /></a>
             <a className="icon-btn" href="https://www.linkedin.com/in/tashinrahman2000/" aria-label="LinkedIn"><Linkedin size={18} /></a>
             <a className="icon-btn" href="mailto:tashinrahman86@gmail.com" aria-label="Email"><Mail size={18} /></a>
@@ -343,7 +406,7 @@ function About() {
             <div className="card">
               <div className="card-inner">
                 <h3 style={{ margin: '0 0 12px', fontWeight: 600 }}>
-                  Skill Progress (Sample)
+                  Core Competencies
                 </h3>
                 <div style={{ height: 200 }}>
                   <ResponsiveContainer width="100%" height="100%">
@@ -352,7 +415,7 @@ function About() {
                       margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
                     >
                       <CartesianGrid strokeOpacity={0.15} />
-                      <XAxis dataKey="month" tickMargin={6} fontSize={12} />
+                      <XAxis dataKey="skill" tickMargin={6} fontSize={12} />
                       <YAxis domain={[0, 100]} tickMargin={6} fontSize={12} />
                       <Tooltip />
                       <Line type="monotone" dataKey="score" strokeWidth={3} dot={false} />
