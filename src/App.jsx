@@ -58,6 +58,8 @@ function Typewriter({ text, className, speed = 60 }) {
 }
 
 // === Projects (with your new VQA project)
+// === Projects — updated to match resume (2 new projects added)
+// Added: Bangladesh Multi-City AQI Forecasting System, Hireline AI Assistant
 const projects = [
   {
     title: "Transformer-Based CCTV Anomaly Understanding",
@@ -66,6 +68,26 @@ const projects = [
     tags: ["VQA", "TimeSformer", "OpenCLIP", "FAISS", "Qwen2.5-VL", "BART"],
     repo: "https://github.com/Tashin2098/Hierarchical-Transformer-CCTV-Anomaly-Understanding.git",
     image: "/VQAjpg.jpg",
+  },
+  // ✅ NEW — from resume
+  {
+    title: "Bangladesh Multi-City AQI Forecasting System",
+    description:
+      "End-to-end air quality forecasting platform predicting future AQI for multiple cities in Bangladesh through an interactive web interface. Trained and evaluated ARIMA, SARIMA, LSTM, and BiLSTM models, deploying city-specific SARIMA models via FastAPI and a Streamlit frontend.",
+    tags: ["Python", "FastAPI", "Streamlit", "SARIMA", "LSTM", "BiLSTM"],
+    repo: "https://github.com/Tashin2098/air-quality-forecast-bd.git",
+    link: "https://air-quality-forecast-bd-kz6b9jiqqnqcfwxyxvqcnn.streamlit.app",
+    image: "/aqi.png",
+  },
+  // ✅ NEW — from resume (real client project)
+  {
+    title: "Hireline AI Assistant: Conversational Chatbot",
+    description:
+      "Built and deployed a production-ready AI chatbot for a real client's startup website, enabling visitors to ask questions about the product and receive accurate, natural responses in real time. Configured the LLM with deep product knowledge and a custom prompt, turning passive visitors into engaged leads automatically.",
+    tags: ["Python", "FastAPI", "Groq LLaMA-3.3-70B", "Prompt Engineering", "HTML/CSS/JS"],
+    repo: "https://github.com/Tashin2098/talent-bridge-global.git",
+    link: "https://talent-bridge-global-rosy.vercel.app",
+    image: "/hireline.png",
   },
   {
     title: "Bilingual Healthcare RAG Backend",
@@ -80,45 +102,25 @@ const projects = [
     description:
       "End-to-end Bangla question-answering with chunking, embeddings, FAISS retrieval, and grounded generation; 85% answer accuracy on held-out queries.",
     tags: ["Python", "FastAPI", "HuggingFace", "FAISS"],
-    repo: "https://github.com/Tashin2098/Bangla-rag-QA",
+    repo: "https://github.com/Tashin2098/BanglaRAG.git",
     image: "/rag-qa.jpeg",
-  },
-  {
-    title: "Company Policy RAG Chatbot",
-    description:
-      "Built an internal AI assistant that enables employees to retrieve answers from lengthy HR policy documents through natural-language queries. Designed an end-to-end RAG pipeline involving document chunking, embeddings, FAISS indexing, and grounded response generation with reusable FastAPI services.",
-    tags: [
-      "Python",
-      "FastAPI",
-      "FAISS",
-      "SentenceTransformers",
-      "Groq LLM",
-      "RAG",
-    ],
-    repo: "https://github.com/Tashin2098/rag-chatbot-policy.git",
-    image: "/policy-chatbot.jpg",
   },
   {
     title: "Customer Segmentation and Retention Analysis",
     description:
       "Developed a customer analytics platform to identify churn risks and segment customer behavior using machine learning. Built data processing and feature engineering pipelines, applied XGBoost classification and K-Means clustering, and exposed insights through containerized APIs for business decision-making.",
-    tags: [
-      "Python",
-      "XGBoost",
-      "K-Means",
-      "FastAPI",
-      "Docker",
-      "Machine Learning",
-    ],
+    tags: ["Python", "XGBoost", "K-Means", "FastAPI", "Docker", "Machine Learning"],
     repo: "https://github.com/Tashin2098/customer-segmentation-and-retention-analysis.git",
-    image: "/customer-segmentation.png",
+    link: "https://customer-segmentation-and-retention-analysis-9dq84qjkmnewxdirr.streamlit.app",
+    image: "/Gemini_Generated_Image_wt5k99wt5k99wt5k.png",
   },
   {
     title: "DealBook Platform",
     description:
       "Secure role-based platform connecting startups and investors: intake workflows, due-diligence notes, analytics dashboards, and notifications.",
     tags: ["Next.js", "Node.js", "TypeScript", "MongoDB"],
-    repo: "https://github.com/DiamondAI-tech/diamondai-tech-hive",
+    repo: "https://github.com/Tashin2098/DealBook.git",
+    link: "https://diamondai-deal-book.vercel.app",
     image: "/dealbook.png",
   },
   {
@@ -350,7 +352,7 @@ function Hero({ theme, setTheme }) {
         <motion.div initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .6 }}>
           <div className="card" style={{ maxWidth: 420, margin: '0 auto' }}>
             {/* Use a file in /public for Vercel */}
-            <img alt="Portrait" src="/portrait.jpeg" />
+            <img alt="Portrait" src="/portrait.png" />
           </div>
         </motion.div>
       </div>
